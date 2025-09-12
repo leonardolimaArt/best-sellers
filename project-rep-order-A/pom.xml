@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>br.unicamp.ic</groupId>
     <artifactId>rep-order-A</artifactId>
-    <version>esoftXX-SNAPSHOT</version>
+    <version>esoft18-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>qtarefa6-rep-order-A</name>
     <properties>
@@ -73,12 +73,12 @@
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>model-order</artifactId>
-            <version>esoftXX-SNAPSHOT</version>
+            <version>esoft18-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>model-abs</artifactId>
-            <version>esoftXX-SNAPSHOT</version>
+            <version>esoft18-SNAPSHOT</version>
         </dependency>
         <!-- Populator -->
         <dependency>
@@ -102,12 +102,12 @@
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>rep-com-A</artifactId>
-            <version>esoftXX-SNAPSHOT</version>
+            <version>esoft18-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>rep-order</artifactId>
-            <version>esoftXX-SNAPSHOT</version>
+            <version>esoft18-SNAPSHOT</version>
         </dependency>
     </dependencies>
 

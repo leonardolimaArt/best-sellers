@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>br.unicamp.ic</groupId>
     <artifactId>tarefa6</artifactId>
-    <version>esoftXX-SNAPSHOT</version>
+    <version>esoft18-SNAPSHOT</version>
     <name>qtarefa6</name>
     <packaging>pom</packaging>
     <modules>

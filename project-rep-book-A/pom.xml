@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>br.unicamp.ic</groupId>
     <artifactId>repo-book-A</artifactId>
-    <version>esoftXX-SNAPSHOT</version>
+    <version>esoft18-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>qtarefa6-rep-book-A</name>
     <properties>
@@ -85,12 +85,12 @@
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>model-book</artifactId>
-            <version>esoftXX-SNAPSHOT</version>
+            <version>esoft18-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>repo-book</artifactId>
-            <version>esoftXX-SNAPSHOT</version>
+            <version>esoft18-SNAPSHOT</version>
         </dependency>
     </dependencies>
 
