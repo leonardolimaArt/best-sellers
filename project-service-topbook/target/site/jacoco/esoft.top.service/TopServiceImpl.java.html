@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TopServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">qtarefa6-service-topbook</a> &gt; <a href="index.source.html" class="el_package">esoft.top.service</a> &gt; <span class="el_source">TopServiceImpl.java</span></div><h1>TopServiceImpl.java</h1><pre class="source lang-java linenums">package esoft.top.service;
+
+import esoft.abs.model.Item;
+import esoft.book.model.Author;
+import esoft.book.model.Book;
+import esoft.book.model.Subject;
+import esoft.book.repository.BookRepository;
+import esoft.order.repository.OrderRepository;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
+
+/**
+ *
+ * @author
+ */
+public class TopServiceImpl implements TopService {
+
+    private OrderRepository orderRepository;
+    private BookRepository bookRepository;
+
+<span class="fc" id="L23">    public TopServiceImpl(OrderRepository orderRepository, BookRepository bookRepository) {</span>
+<span class="fc" id="L24">        this.orderRepository = orderRepository;</span>
+<span class="fc" id="L25">        this.bookRepository = bookRepository;</span>
+<span class="fc" id="L26">    }</span>
+
+       @Override
+    public List&lt;CounterBook&gt; getTopBookBySubject(Subject subject, int top) {
+<span class="fc" id="L30">           List&lt;Book&gt; books = (List&lt;Book&gt;) bookRepository.getBooksBySubject(subject);</span>
+
+<span class="fc" id="L32">           List&lt;Item&gt; items = books.stream()</span>
+<span class="fc" id="L33">                   .map(b -&gt; (Item) b)</span>
+<span class="fc" id="L34">                   .collect(Collectors.toList());</span>
+
+<span class="fc" id="L36">           List&lt;OrderRepository.CounterItem&gt; counterItems = orderRepository.getCounterItens(items);</span>
+<span class="fc" id="L37">           List&lt;CounterBook&gt; topBooks = counterItems.stream()</span>
+<span class="fc" id="L38">                   .sorted((c1, c2) -&gt; Integer.compare(c2.getCount(), c1.getCount()))</span>
+<span class="fc" id="L39">                   .limit(top)</span>
+<span class="fc" id="L40">                   .map(counterItem -&gt; new CounterBook((Book) counterItem.getItem(), counterItem.getCount()))</span>
+<span class="fc" id="L41">                   .collect(Collectors.toList());</span>
+
+<span class="fc" id="L43">           return topBooks;</span>
+    }
+
+    @Override
+    public List&lt;CounterAuthor&gt; getTopAuthorBySubject(Subject subject, int top) {
+<span class="fc" id="L48">        List&lt;Item&gt; listItemBySubject = bookRepository.getBooksBySubject(subject).stream().map(b -&gt; (Item) b).collect(Collectors.toList());</span>
+<span class="fc" id="L49">        List&lt;OrderRepository.CounterItem&gt; listCounterItem = orderRepository.getCounterItens(listItemBySubject);</span>
+<span class="fc" id="L50">        Map&lt;Author, Integer&gt; authorCountMap = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="fc" id="L51">        listCounterItem.stream()</span>
+<span class="fc" id="L52">                .parallel()</span>
+<span class="fc" id="L53">                .forEach(item -&gt; {</span>
+<span class="fc" id="L54">                    Book bookItem = bookRepository.getBookById(item.getItem().getId());</span>
+<span class="fc" id="L55">                    Author author = bookItem.getAuthor();</span>
+<span class="fc" id="L56">                    authorCountMap.compute(author,</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">                            (k, v) -&gt; (v == null) ? item.getCount() : v + item.getCount());</span>
+<span class="fc" id="L58">                });</span>
+<span class="fc" id="L59">        List&lt;CounterAuthor&gt; topAutores = authorCountMap.entrySet().stream()</span>
+<span class="fc" id="L60">                .map(entry -&gt; new CounterAuthor(entry.getKey(), entry.getValue()))</span>
+<span class="pc" id="L61">                .sorted((a1, a2) -&gt; Integer.compare(a2.getCount(), a1.getCount()))</span>
+<span class="fc" id="L62">                .limit(top)</span>
+<span class="fc" id="L63">                .collect(Collectors.toList());</span>
+<span class="fc" id="L64">        return topAutores;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

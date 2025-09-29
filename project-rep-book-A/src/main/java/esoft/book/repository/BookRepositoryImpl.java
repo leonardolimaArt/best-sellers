@@ -58,11 +58,13 @@ public final class BookRepositoryImpl implements BookRepository {
 
     @Override
     public List<Book> getBooksBySubject(Subject subject) {
-        //Esse método retorna uma lista de livros filtrada por um determinado
-        //assunto (Subject).
-        //Ele é utilizado para acessar o repositório de livros e identificar quais
-        //livros pertencem a uma categoria especı́fica (Subject).
-        return null;
+        List<Book> booksBySubject = new ArrayList<>();
+        for (Book book : booksById) {
+            if (book.getSubject().equals(subject)) {
+                booksBySubject.add(book);
+            }
+        }
+        return booksBySubject;
     }
 
     @Override

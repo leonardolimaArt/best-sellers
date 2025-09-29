@@ -100,6 +100,12 @@
             <artifactId>rep-com-A</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>br.unicamp.ic</groupId>
+            <artifactId>model-abs</artifactId>
+            <version>esoft18-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
     </dependencies>
 
 </project>

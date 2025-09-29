@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="esoft.order.repository.OrderRepositoryImplTest" time="0.18" tests="1" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="24"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-order-A\target\test-classes;C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-order-A\target\classes;C:\Users\Leona\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\Leona\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\Leona\.m2\repository\br\unicamp\ic\model-order\esoft18-SNAPSHOT\model-order-esoft18-SNAPSHOT.jar;C:\Users\Leona\.m2\repository\br\unicamp\ic\model-com\esoft18-SNAPSHOT\model-com-esoft18-SNAPSHOT.jar;C:\Users\Leona\.m2\repository\br\unicamp\ic\model-abs\esoft18-SNAPSHOT\model-abs-esoft18-SNAPSHOT.jar;C:\Users\Leona\.m2\repository\br\unicamp\ic\project-util\esoft18-SNAPSHOT\project-util-esoft18-SNAPSHOT.jar;C:\Users\Leona\.m2\repository\com\github\javafaker\javafaker\1.0.2\javafaker-1.0.2.jar;C:\Users\Leona\.m2\repository\org\apache\commons\commons-lang3\3.5\commons-lang3-3.5.jar;C:\Users\Leona\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23-android.jar;C:\Users\Leona\.m2\repository\com\github\mifmif\generex\1.0.2\generex-1.0.2.jar;C:\Users\Leona\.m2\repository\dk\brics\automaton\automaton\1.11-8\automaton-1.11-8.jar;C:\Users\Leona\.m2\repository\org\openjdk\jmh\jmh-core\1.33\jmh-core-1.33.jar;C:\Users\Leona\.m2\repository\net\sf\jopt-simple\jopt-simple\4.6\jopt-simple-4.6.jar;C:\Users\Leona\.m2\repository\org\apache\commons\commons-math3\3.2\commons-math3-3.2.jar;C:\Users\Leona\.m2\repository\org\openjdk\jmh\jmh-generator-annprocess\1.33\jmh-generator-annprocess-1.33.jar;C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-com-A\target\classes;C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-com\target\classes;C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-order\target\classes;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="America/Manaus"/>
+    <property name="os.name" value="Windows 10"/>
+    <property name="java.vm.specification.version" value="24"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="BR"/>
+    <property name="sun.boot.library.path" value="C:\Users\Leona\.jdks\openjdk-24\bin"/>
+    <property name="sun.java.command" value="C:\Users\Leona\AppData\Local\Temp\surefire17252466471266151994\surefirebooter-20250928214716900_3.jar C:\Users\Leona\AppData\Local\Temp\surefire17252466471266151994 2025-09-28T21-47-12_768-jvmRun1 surefire-20250928214716900_1tmp surefire_0-20250928214716900_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-order-A\target\test-classes;C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-order-A\target\classes;C:\Users\Leona\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\Leona\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\Leona\.m2\repository\br\unicamp\ic\model-order\esoft18-SNAPSHOT\model-order-esoft18-SNAPSHOT.jar;C:\Users\Leona\.m2\repository\br\unicamp\ic\model-com\esoft18-SNAPSHOT\model-com-esoft18-SNAPSHOT.jar;C:\Users\Leona\.m2\repository\br\unicamp\ic\model-abs\esoft18-SNAPSHOT\model-abs-esoft18-SNAPSHOT.jar;C:\Users\Leona\.m2\repository\br\unicamp\ic\project-util\esoft18-SNAPSHOT\project-util-esoft18-SNAPSHOT.jar;C:\Users\Leona\.m2\repository\com\github\javafaker\javafaker\1.0.2\javafaker-1.0.2.jar;C:\Users\Leona\.m2\repository\org\apache\commons\commons-lang3\3.5\commons-lang3-3.5.jar;C:\Users\Leona\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23-android.jar;C:\Users\Leona\.m2\repository\com\github\mifmif\generex\1.0.2\generex-1.0.2.jar;C:\Users\Leona\.m2\repository\dk\brics\automaton\automaton\1.11-8\automaton-1.11-8.jar;C:\Users\Leona\.m2\repository\org\openjdk\jmh\jmh-core\1.33\jmh-core-1.33.jar;C:\Users\Leona\.m2\repository\net\sf\jopt-simple\jopt-simple\4.6\jopt-simple-4.6.jar;C:\Users\Leona\.m2\repository\org\apache\commons\commons-math3\3.2\commons-math3-3.2.jar;C:\Users\Leona\.m2\repository\org\openjdk\jmh\jmh-generator-annprocess\1.33\jmh-generator-annprocess-1.33.jar;C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-com-A\target\classes;C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-com\target\classes;C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-order\target\classes;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\Leona"/>
+    <property name="user.language" value="pt"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-03-18"/>
+    <property name="java.home" value="C:\Users\Leona\.jdks\openjdk-24"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-order-A"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\Leona\AppData\Local\Temp\surefire17252466471266151994\surefirebooter-20250928214716900_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="24+36-3646"/>
+    <property name="user.name" value="Leona"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\Leona\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\Leona\AppData\Local\Temp\"/>
+    <property name="idea.version" value="2024.3.5"/>
+    <property name="java.version" value="24"/>
+    <property name="user.dir" value="C:\Users\Leona\OneDrive\Documentos\tarefa6\project-rep-order-A"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\Leona\.jdks\openjdk-24\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Python313\Scripts\;C:\Python313\;C:\Program Files\Eclipse Adoptium\jdk-21.0.6.7-hotspot\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Git\cmd;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Program Files\Topaz Labs LLC\Topaz Gigapixel AI\bin\;C:\Users\Leona\AppData\Local\Programs\mongosh\;C:\Program Files\MongoDB\Server\8.2\bin;C:\Users\Leona\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\Leona\AppData\Local\Programs\Python\Python310\;C:\Users\Leona\AppData\Local\Microsoft\WindowsApps;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2024.3.5\bin;;C:\Users\Leona\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Leona\.dotnet\tools;C:\ffmpeg;C:\Users\Leona\AppData\Local\Muse Hub\lib;C:\Users\Leona\AppData\Roaming\npm;C:\Users\Leona\AppData\Local\Programs\mongosh\;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="24+36-3646"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="68.0"/>
+  </properties>
+  <testcase name="testGetCounterItens" classname="esoft.order.repository.OrderRepositoryImplTest" time="0.007"/>
+</testsuite>

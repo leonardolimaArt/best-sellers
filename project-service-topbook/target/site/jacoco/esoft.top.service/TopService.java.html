@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TopService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">qtarefa6-service-topbook</a> &gt; <a href="index.source.html" class="el_package">esoft.top.service</a> &gt; <span class="el_source">TopService.java</span></div><h1>TopService.java</h1><pre class="source lang-java linenums">package esoft.top.service;
+
+import esoft.book.model.Author;
+import esoft.book.model.Book;
+import esoft.book.model.Subject;
+import java.util.List;
+
+/**
+ * &lt;img src=&quot;./doc-files/OrderRepository.png&quot; alt=&quot;TopService&quot;&gt; @author esoft
+ */
+public interface TopService {
+
+    public static class Counter&lt;T&gt; {
+        public final T e;
+        public int count;
+
+<span class="fc" id="L17">        public Counter(T e, int count) {</span>
+<span class="fc" id="L18">            this.e = e;</span>
+<span class="fc" id="L19">            this.count = count;</span>
+<span class="fc" id="L20">        }</span>
+
+        public T getE() {
+<span class="fc" id="L23">            return this.e;</span>
+        }
+
+        public int getCount() {
+<span class="fc" id="L27">            return this.count;</span>
+        }
+
+        
+    }
+    
+    public static class CounterBook extends Counter&lt;Book&gt;{
+
+        public CounterBook(Book e, int count) {
+<span class="fc" id="L36">            super(e, count);</span>
+<span class="fc" id="L37">        }</span>
+
+
+        
+    }
+    
+    public static class CounterAuthor extends Counter&lt;Author&gt;{
+
+        public CounterAuthor(Author e, int count) {
+<span class="fc" id="L46">            super(e, count);</span>
+<span class="fc" id="L47">        }</span>
+
+
+    }
+
+
+    List&lt;CounterBook&gt; getTopBookBySubject(Subject subject_str, int top);
+    
+    List&lt;CounterAuthor&gt; getTopAuthorBySubject(Subject subject_str, int top);
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

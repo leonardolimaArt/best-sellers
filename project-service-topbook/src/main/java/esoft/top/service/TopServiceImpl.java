@@ -27,11 +27,20 @@ public class TopServiceImpl implements TopService {
 
        @Override
     public List<CounterBook> getTopBookBySubject(Subject subject, int top) {
-        //Este
-        //método retorna uma lista de contadores dos livros mais vendidos de
-        //acordo com um assunto, limitado pelo parâmetro top e em ordem
-        //decrescente.
-        return null;
+           List<Book> books = (List<Book>) bookRepository.getBooksBySubject(subject);
+
+           List<Item> items = books.stream()
+                   .map(b -> (Item) b)
+                   .collect(Collectors.toList());
+
+           List<OrderRepository.CounterItem> counterItems = orderRepository.getCounterItens(items);
+           List<CounterBook> topBooks = counterItems.stream()
+                   .sorted((c1, c2) -> Integer.compare(c2.getCount(), c1.getCount()))
+                   .limit(top)
+                   .map(counterItem -> new CounterBook((Book) counterItem.getItem(), counterItem.getCount()))
+                   .collect(Collectors.toList());
+
+           return topBooks;
     }
 
     @Override

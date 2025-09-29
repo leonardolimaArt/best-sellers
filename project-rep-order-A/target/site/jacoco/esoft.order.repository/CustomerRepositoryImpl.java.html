@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CustomerRepositoryImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">qtarefa6-rep-order-A</a> &gt; <a href="index.source.html" class="el_package">esoft.order.repository</a> &gt; <span class="el_source">CustomerRepositoryImpl.java</span></div><h1>CustomerRepositoryImpl.java</h1><pre class="source lang-java linenums">package esoft.order.repository;
+
+import esoft.order.model.Customer;
+import esoft.com.util.RandomUtil;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
+import esoft.com.model.Address;
+import esoft.com.repository.AddressRepository;
+
+/**
+ * CustomerRepositoryImpl class implements the CustomerRepository interface and
+ * provides methods for customer retrieval and creation. It leverages data
+ * structures to efficiently store and retrieve customer objects, and it depends
+ * on the AddressRepository interface for address-related functionality.
+ *
+ * 
+ *  &lt;img src=&quot;./doc-files/CustomerRepositoryImpl.png&quot; alt=&quot;CustomerRepositoryImpl&quot;&gt;
+ * @author esoft
+ */
+public final class CustomerRepositoryImpl implements CustomerRepository {
+
+    private static CustomerRepository instance;
+
+    private final List&lt;Customer&gt; customersById;
+    private final Map&lt;String, Customer&gt; customersByUsername;
+    private final AddressRepository addressRepository;
+
+    /**
+     * The class implements a singleton pattern to ensure that only one instance
+     * of CustomerRepositoryImpl is created. The instance variable holds the
+     * singleton instance, and the getInstance() method returns that instance.
+     * 
+     * 
+     * Obs: AddressRepository Dependency: The class has a dependency on the
+     * AddressRepository interface, which is passed as a parameter to the
+     * getInstance() method or the constructor. This dependency is stored in the
+     * addressRepository variable.
+     *
+     * @param addressRepository
+     * @return
+     */
+    public synchronized static CustomerRepository getInstance(AddressRepository addressRepository) {
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        if (instance == null) {</span>
+<span class="nc" id="L49">            instance = new CustomerRepositoryImpl(addressRepository);</span>
+        }
+<span class="nc" id="L51">        return instance;</span>
+    }
+
+    private CustomerRepositoryImpl(AddressRepository addressRepository) {
+<span class="nc" id="L55">        this(new ArrayList&lt;&gt;(), new HashMap&lt;&gt;(), addressRepository);</span>
+
+<span class="nc" id="L57">    }</span>
+
+<span class="nc" id="L59">    private CustomerRepositoryImpl(List&lt;Customer&gt; customersById, Map&lt;String, Customer&gt; customersByUsername, AddressRepository addressRepository) {</span>
+<span class="nc" id="L60">        this.customersById = customersById;</span>
+<span class="nc" id="L61">        this.customersByUsername = customersByUsername;</span>
+<span class="nc" id="L62">        this.addressRepository = addressRepository;</span>
+<span class="nc" id="L63">    }</span>
+
+    @Override
+    public Customer getCustomer(int cId) {
+<span class="nc bnc" id="L67" title="All 2 branches missed.">        return (cId &gt;= customersById.size()) ? null : customersById.get(cId);</span>
+    }
+
+    @Override
+    public Optional&lt;Customer&gt; getCustomer(String username) {
+<span class="nc" id="L72">        return Optional.ofNullable(customersByUsername.get(username));</span>
+    }
+
+    @Override
+    public Customer getACustomerAnyCustomer(Random random) {
+<span class="nc" id="L77">        return customersById.get(random.nextInt(customersById.size()));</span>
+    }
+
+    @Override
+    public Customer createCustomer(String fname, String lname, String street1,
+            String street2, String city, String state, String zip,
+            String countryName, String latitude, String longitude,
+            String buildingNumber, String phone, String email, double discount,
+            Date birthdate, String data, long now) {
+<span class="nc" id="L86">        Address address = addressRepository.alwaysGetAddress(street1, street2, city, state, zip,</span>
+                countryName, latitude, longitude, buildingNumber);
+<span class="nc" id="L88">        return createCustomer(fname, lname, address, phone, email,</span>
+                new Date(now), new Date(now), new Date(now),
+                new Date(now + 7200000 /* 2 hours */), discount, birthdate,
+                data);
+    }
+
+    @Override
+    public synchronized Customer createCustomer(String fname, String lname, Address address,
+            String phone, String email, Date since, Date lastVisit,
+            Date login, Date expiration, double discount, Date birthdate,
+            String data) {
+<span class="nc" id="L99">        int id = customersById.size();</span>
+<span class="nc" id="L100">        String uname = RandomUtil.DigSyl(id, 0);</span>
+<span class="nc" id="L101">        Customer customer = new Customer(id, uname, uname.toLowerCase(), fname,</span>
+                lname, phone, email, since, lastVisit, login, expiration,
+                discount, 0, 0, birthdate, data, address);
+<span class="nc" id="L104">        customersById.add(customer);</span>
+<span class="nc" id="L105">        customersByUsername.put(uname, customer);</span>
+<span class="nc" id="L106">        return customer;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

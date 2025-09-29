@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookRepositoryImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">qtarefa6-rep-book-A</a> &gt; <a href="index.source.html" class="el_package">esoft.book.repository</a> &gt; <span class="el_source">BookRepositoryImpl.java</span></div><h1>BookRepositoryImpl.java</h1><pre class="source lang-java linenums">package esoft.book.repository;
+
+import esoft.book.model.Author;
+import esoft.book.model.Backing;
+import esoft.book.model.Book;
+import esoft.book.model.Subject;
+import esoft.com.util.RandomUtil;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
+import java.util.regex.Pattern;
+
+/**
+ *
+ *
+ * &lt;img src=&quot;./doc-files/BookRepositoryImpl.png&quot; alt=&quot;BookRepositoryImpl&quot;&gt;
+ * @author
+ */
+public final class BookRepositoryImpl implements BookRepository {
+
+    private static BookRepository instance;
+
+    private final List&lt;Book&gt; booksById;
+
+    public synchronized static BookRepository getInstance() {
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (instance == null) {</span>
+<span class="fc" id="L31">            instance = new BookRepositoryImpl();</span>
+        }
+<span class="fc" id="L33">        return instance;</span>
+    }
+
+    private BookRepositoryImpl() {
+<span class="fc" id="L37">        this(new ArrayList&lt;&gt;());</span>
+<span class="fc" id="L38">    }</span>
+
+<span class="fc" id="L40">    private BookRepositoryImpl(List&lt;Book&gt; booksById) {</span>
+<span class="fc" id="L41">        this.booksById = booksById;</span>
+<span class="fc" id="L42">    }</span>
+
+    @Override
+    public Optional&lt;Book&gt; getBook(int bId) {
+<span class="nc" id="L46">        return Optional.ofNullable(booksById.get(bId));</span>
+    }
+
+    @Override
+    public Book getBookById(int bId) {
+<span class="nc" id="L51">        return booksById.get(bId);</span>
+    }
+
+    @Override
+    public Book getABookAnyBook(Random random) {
+<span class="nc" id="L56">        return booksById.get(RandomUtil.getRandomInt(random, 0, booksById.size() - 1));</span>
+    }
+
+    @Override
+    public List&lt;Book&gt; getBooksBySubject(Subject subject) {
+<span class="fc" id="L61">        List&lt;Book&gt; booksBySubject = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        for (Book book : booksById) {</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">            if (book.getSubject().equals(subject)) {</span>
+<span class="fc" id="L64">                booksBySubject.add(book);</span>
+            }
+<span class="fc" id="L66">        }</span>
+<span class="fc" id="L67">        return booksBySubject;</span>
+    }
+
+    @Override
+    public List&lt;Book&gt; getBooksByTitle(String title) {
+<span class="nc" id="L72">        ArrayList&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">        for (Book book : booksById) {</span>
+<span class="nc bnc" id="L74" title="All 2 branches missed.">            if (book.getTitle().startsWith(title)) {</span>
+<span class="nc" id="L75">                books.add(book);</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">                if (books.size() &gt; 50) {</span>
+<span class="nc" id="L77">                    break;</span>
+                }
+            }
+<span class="nc" id="L80">        }</span>
+<span class="nc" id="L81">        Collections.sort(books, (Book a, Book b) -&gt; a.getTitle().compareTo(b.getTitle()));</span>
+<span class="nc" id="L82">        return books;</span>
+    }
+
+    @Override
+    public List&lt;Book&gt; getBooksByAuthor(String author) {
+<span class="nc" id="L87">        Pattern regex = Pattern.compile(&quot;^&quot; + author);</span>
+<span class="nc" id="L88">        ArrayList&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">        for (Book book : booksById) {</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">            if (regex.matcher(book.getAuthor().getLname()).matches()) {</span>
+<span class="nc" id="L91">                books.add(book);</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">                if (books.size() &gt; 50) {</span>
+<span class="nc" id="L93">                    break;</span>
+                }
+            }
+<span class="nc" id="L96">        }</span>
+<span class="nc" id="L97">        Collections.sort(books, (Book a, Book b) -&gt; a.getTitle().compareTo(b.getTitle()));</span>
+<span class="nc" id="L98">        return books;</span>
+    }
+
+    @Override
+    public List&lt;? extends Book&gt; getNewBooks(Subject subject) {
+<span class="nc" id="L103">        ArrayList&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L104" title="All 2 branches missed.">        for (Book book : booksById) {</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">            if (subject.equals(book.getSubject())) {</span>
+<span class="nc" id="L106">                books.add(book);</span>
+            }
+<span class="nc" id="L108">        }</span>
+<span class="nc" id="L109">        Collections.sort(books, new Comparator&lt;Book&gt;() {</span>
+            public int compare(Book a, Book b) {
+<span class="nc" id="L111">                int result = b.getPubDate().compareTo(a.getPubDate());</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">                if (result == 0) {</span>
+<span class="nc" id="L113">                    result = a.getTitle().compareTo(b.getTitle());</span>
+                }
+<span class="nc" id="L115">                return result;</span>
+            }
+        });
+<span class="nc bnc" id="L118" title="All 2 branches missed.">        return books.subList(0, books.size() &gt;= 50 ? 50 : books.size());</span>
+    }
+
+    @Override
+    public List&lt;? extends Book&gt; getAllBooks() {
+<span class="nc" id="L123">        return Collections.unmodifiableList(booksById);</span>
+    }
+
+    @Override
+    public synchronized Book createBook(String title, Date pubDate, String publisher,
+            Subject subject, String desc, String thumbnail,
+            String image, double srp, Date avail, String isbn,
+            int page, Backing backing, String dimensions, Author author
+    ) {
+<span class="fc" id="L132">        int id = booksById.size();</span>
+<span class="fc" id="L133">        Book book = new Book(id, title, pubDate, publisher, subject, desc,</span>
+                thumbnail, image, srp, avail, isbn, page, backing,
+                dimensions, author);
+<span class="fc" id="L136">        booksById.add(book);</span>
+<span class="fc" id="L137">        return book;</span>
+    }
+
+    /**
+     *
+     * @param book
+     * @return
+     */
+    @Override
+    public Book updateBook(Book book) {
+<span class="nc" id="L147">        return book;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

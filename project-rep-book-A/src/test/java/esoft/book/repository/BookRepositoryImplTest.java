@@ -2,10 +2,15 @@ package esoft.book.repository;
 
 import esoft.book.model.Author;
 import esoft.book.model.Backing;
+import esoft.book.model.Book;
 import esoft.book.model.Subject;
 import java.util.Date;
+import java.util.List;
+
 import org.junit.BeforeClass;
 import org.junit.Test;
+
+import static org.junit.Assert.*;
 
 /**
  *
@@ -38,15 +43,15 @@ public class BookRepositoryImplTest {
 
     @Test
     public void testGetBooksBySubjectWithValidSubject() {
-//        BookRepository bookRepository = BookRepositoryImpl.getInstance();
-//        for (int i = 0; i < Subject.values().length; i++) {
-//            Subject subject = Subject.values()[i];
-//            List<Book> books = (List<Book>) bookRepository.getBooksBySubject(subject);
-//            assertNotNull("The list should not be null.", books);
-//            assertEquals("There should be " + subject.ordinal() + " books with subject ARTS.", subject.ordinal(), books.size());
-//            if (!books.isEmpty()) {
-//                assertTrue("All books should have the subject " + subject.name(), books.stream().allMatch(book -> book.getSubject() == subject));
-//            }
-//        }
+        BookRepository bookRepository = BookRepositoryImpl.getInstance();
+        for (int i = 0; i < Subject.values().length; i++) {
+            Subject subject = Subject.values()[i];
+            List<Book> books = (List<Book>) bookRepository.getBooksBySubject(subject);
+            assertNotNull("The list should not be null.", books);
+            assertEquals("There should be " + subject.ordinal() + " books with subject ARTS.", subject.ordinal(), books.size());
+            if (!books.isEmpty()) {
+                assertTrue("All books should have the subject " + subject.name(), books.stream().allMatch(book -> book.getSubject() == subject));
+           }
+        }
     }
 }

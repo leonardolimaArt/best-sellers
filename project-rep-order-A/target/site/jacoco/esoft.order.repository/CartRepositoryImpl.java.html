@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CartRepositoryImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">qtarefa6-rep-order-A</a> &gt; <a href="index.source.html" class="el_package">esoft.order.repository</a> &gt; <span class="el_source">CartRepositoryImpl.java</span></div><h1>CartRepositoryImpl.java</h1><pre class="source lang-java linenums">package esoft.order.repository;
+
+import esoft.order.model.Cart;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import esoft.abs.model.Product;
+
+
+/**
+ * CartRepositoryImpl provides an implementation of the CartRepository interface for
+ * managing shopping carts. The Singleton pattern is used to ensure that only
+ * one instance of CartRepository exists, and the class provides methods for
+ * retrieving carts by their IDs, creating new carts, and updating cart
+ * contents.
+ *  
+ * &lt;img src=&quot;./doc-files/CartRepositoryImpl.png&quot; alt=&quot;CartRepositoryImpl&quot;&gt;
+ * @author esoft
+ */
+public final class CartRepositoryImpl implements CartRepository {
+
+    private static CartRepository instance;
+
+    private final List&lt;Cart&gt; cartsById;
+    
+
+    public synchronized static CartRepository getInstance() {
+<span class="nc bnc" id="L29" title="All 2 branches missed.">        if (instance == null) {</span>
+<span class="nc" id="L30">            instance = new CartRepositoryImpl();</span>
+        }
+<span class="nc" id="L32">        return instance;</span>
+    }
+
+    private CartRepositoryImpl() {
+<span class="nc" id="L36">        this(new ArrayList&lt;&gt;());</span>
+
+<span class="nc" id="L38">    }</span>
+
+<span class="nc" id="L40">    private CartRepositoryImpl(List&lt;Cart&gt; cartsById) {</span>
+<span class="nc" id="L41">        this.cartsById = cartsById;</span>
+    
+<span class="nc" id="L43">    }</span>
+
+    /**
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public Cart getCart(int id) {
+<span class="nc" id="L52">        return cartsById.get(id);</span>
+    }
+
+    /**
+     *
+     * @param now
+     * @return
+     */
+    @Override
+    public synchronized Cart createCart(long now) {
+<span class="nc" id="L62">        int id = cartsById.size();</span>
+<span class="nc" id="L63">        Cart cart = new Cart(id, new Date(now));</span>
+<span class="nc" id="L64">        cartsById.add(cart);</span>
+<span class="nc" id="L65">        return cart;</span>
+    }
+
+    /**
+     * This method updates a cart based on the provided parameters. It retrieves
+     * the cart with the given ID using the getCart() method. Increases the line
+     * item quantity in the cart by 1 by calling the increaseLine() method on
+     * the cart object. Finally, it sets the timestamp of the cart to the
+     * provided timestamp.
+     *
+     * @return
+     */
+    @Override
+    public Cart updateCart(int cId, Product item, long now) {
+<span class="nc" id="L79">        Cart cart = getCart(cId);</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">        if (item != null) {</span>
+<span class="nc" id="L81">            cart.changeLine(item, 1);</span>
+        }
+<span class="nc" id="L83">        cart.setTime(new Date(now));</span>
+<span class="nc" id="L84">        return cart;</span>
+    }
+
+    /**
+     * This method updates a cart based on the provided parameters. It retrieves
+     * the cart with the given ID using the getCart() method. It then iterates
+     * over the sIds and quantities lists, and for each entry, it calls the
+     * changeLine() method on the cart object to update the line item quantity.
+     * Finally, it sets the timestamp of the cart to the provided timestamp.
+     *
+     * @param cId
+     * @param sIds
+     * @param quantities
+     * @param now
+     * @return
+     */
+    @Override
+    public Cart updateCart(int cId, List&lt;Product&gt; itens,
+            List&lt;Integer&gt; quantities, long now) {
+<span class="nc" id="L103">        Cart cart = getCart(cId);</span>
+
+<span class="nc bnc" id="L105" title="All 2 branches missed.">        for (int i = 0; i &lt; itens.size(); i++) {</span>
+<span class="nc" id="L106">            cart.changeLine(itens.get(i), quantities.get(i));</span>
+        }
+
+<span class="nc" id="L109">        cart.setTime(new Date(now));</span>
+
+<span class="nc" id="L111">        return cart;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

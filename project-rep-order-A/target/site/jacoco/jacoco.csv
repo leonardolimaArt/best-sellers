@@ -1,0 +1,4 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+qtarefa6-rep-order-A,esoft.order.repository,CustomerRepositoryImpl,146,0,4,0,21,0,10,0,8,0
+qtarefa6-rep-order-A,esoft.order.repository,CartRepositoryImpl,95,0,6,0,23,0,10,0,7,0
+qtarefa6-rep-order-A,esoft.order.repository,OrderRepositoryImpl,255,58,23,1,34,15,32,4,20,4

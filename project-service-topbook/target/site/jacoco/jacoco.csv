@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+qtarefa6-service-topbook,esoft.top.service,TopService.Counter,0,15,0,0,0,6,0,3,0,3
+qtarefa6-service-topbook,esoft.top.service,TopService.CounterBook,0,5,0,0,0,2,0,1,0,1
+qtarefa6-service-topbook,esoft.top.service,TopServiceImpl,6,145,0,2,0,32,1,11,1,10
+qtarefa6-service-topbook,esoft.top.service,TopService.CounterAuthor,0,5,0,0,0,2,0,1,0,1

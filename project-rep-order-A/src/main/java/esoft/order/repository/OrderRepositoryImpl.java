@@ -147,13 +147,30 @@ public final class OrderRepositoryImpl implements OrderRepository {
 
     @Override
     public List<CounterItem> getCounterItens(List<Item> list) {
-        //Este método recebe uma lista de itens (List<Item>) como parâmetro
-        //e retorna uma lista de contadores de itens (List<CounterItem>).
-        //O objetivo do método é contabilizar quantas vezes cada item da lista
-        //foi vendido, verificando as vendas registradas no repositório de Order.
-        //Para cada item da lista, é necessário buscar no repositório de Order a
-        //quantidade de vezes que ele foi vendido e retornar essa contagem.
-        return null;
+        Map<Item, Integer> itemCounts = new ConcurrentHashMap<>();
+
+        for (Item item : list) {
+            itemCounts.put(item, 0);
+        }
+
+        List<Order> sales = ordersById.stream()
+                .filter(o -> o.getStatus() == OrderState.PAID_OUT
+                        || o.getStatus() == OrderState.SHIPPED
+                        || o.getStatus() == OrderState.DELIVERED)
+                .collect(Collectors.toList());
+
+        for (Order sale : sales) {
+            for (OrderLine line : sale.getLines()) {
+                Item item = line.getProduct().getItem();
+                if (itemCounts.containsKey(item)) {
+                    itemCounts.compute(item, (k, v) -> v + line.getQty());
+                }
+            }
+        }
+
+        return itemCounts.entrySet().stream()
+                .map(entry -> new CounterItem(entry.getKey(), entry.getValue()))
+                .collect(Collectors.toList());
     }
 
     @Override
